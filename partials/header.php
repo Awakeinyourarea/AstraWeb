@@ -9,25 +9,25 @@ $pageTitle = $pageTitle ?? 'Home';
 $flash = Helpers::getFlash();
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffc62b">
+  <meta name="theme-color" content="#0ea5e9">
   <title><?= Helpers::e($pageTitle) ?> - <?= Helpers::e(SITE_NAME) ?></title>
-  <link rel="stylesheet" href="<?= Helpers::e(Helpers::baseUrl('assets/css/style.css')) ?>">
+  <link rel="icon" type="image/png" href="<?= Helpers::e(Helpers::baseUrl('assets/img/logo.png')) ?>?v=<?= @filemtime(WEB_ROOT . '/assets/img/logo.png') ?: 4 ?>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400..900;1,400..900&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="<?= Helpers::e(Helpers::baseUrl('assets/css/style.css')) ?>?v=<?= @filemtime(WEB_ROOT . '/assets/css/style.css') ?: 1 ?>">
   <script>
-    (() => {
-      const saved = localStorage.getItem('honey_theme');
-      const dark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      if (dark) document.documentElement.classList.add('dark');
-    })();
+    document.documentElement.classList.add('dark');
   </script>
 </head>
 <body>
 <nav id="mainNav" class="nav">
   <a class="brand" href="<?= Helpers::e(Helpers::baseUrl('/')) ?>">
-    <img src="<?= Helpers::e(Helpers::baseUrl('assets/img/logo.webp')) ?>" alt="<?= Helpers::e(SITE_NAME) ?>" class="brand-logo">
+    <img src="<?= Helpers::e(Helpers::baseUrl('assets/img/logo.png')) ?>?v=<?= @filemtime(WEB_ROOT . '/assets/img/logo.png') ?: 4 ?>" alt="<?= Helpers::e(SITE_NAME) ?>" class="brand-logo">
   </a>
 
   <div class="nav-links">
@@ -114,14 +114,22 @@ $flash = Helpers::getFlash();
 
   <div class="nav-right">
     <div class="nav-util">
-      <button type="button" class="lang-trigger" title="English">
-        <span>🌐</span><span>EN</span>
-      </button>
-      <span class="pipe"></span>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle Light / Dark Mode">
-        <span class="moon">☾</span>
-        <span class="sun">☀</span>
-      </button>
+      <div class="has-menu lang-menu" id="langMenuWrap">
+        <button type="button" class="lang-trigger menu-trigger" id="desktopLangBtn" aria-haspopup="true" aria-expanded="false" title="เลือกภาษา (ไทย / English)" data-lang="th">
+          <span class="lang-globe" aria-hidden="true">🌐</span>
+          <span class="lang-code">TH</span>
+        </button>
+        <div class="submenu lang-submenu" role="menu">
+          <button type="button" class="lang-opt active" data-lang="th" role="menuitem">
+            <svg class="flag-ico" viewBox="0 0 60 36" aria-hidden="true"><rect width="60" height="36" fill="#A51931"/><rect y="6" width="60" height="24" fill="#F4F5F8"/><rect y="12" width="60" height="12" fill="#2D2A4A"/></svg>
+            <span>ไทย</span>
+          </button>
+          <button type="button" class="lang-opt" data-lang="en" role="menuitem">
+            <svg class="flag-ico" viewBox="0 0 60 36" aria-hidden="true"><rect width="60" height="36" fill="#012169"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6"/></svg>
+            <span>English</span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <div class="auth-actions">
@@ -134,6 +142,9 @@ $flash = Helpers::getFlash();
           </button>
           <div class="submenu submenu-right">
             <a href="<?= Helpers::e(Helpers::baseUrl('account')) ?>">Account Panel</a>
+            <?php if (\App\GmAdmin::isGm($currentUser)): ?>
+              <a href="<?= Helpers::e(Helpers::baseUrl('gm')) ?>">GM Control Panel</a>
+            <?php endif; ?>
             <a href="<?= Helpers::e(Helpers::baseUrl('logout')) ?>">Sign Out</a>
           </div>
         </div>
@@ -143,8 +154,9 @@ $flash = Helpers::getFlash();
       <?php endif; ?>
     </div>
 
-    <button type="button" class="mobile-hamburger" id="mobileMenuBtn" aria-label="Toggle navigation">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    <button type="button" class="mobile-hamburger" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false">
+      <svg class="ico-burger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      <svg class="ico-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
   </div>
 
@@ -152,17 +164,56 @@ $flash = Helpers::getFlash();
     <a class="mobile-link" href="<?= Helpers::e(Helpers::baseUrl('wiki')) ?>">Wiki</a>
     <a class="mobile-link" href="<?= Helpers::e(Helpers::baseUrl('downloads')) ?>">Downloads</a>
     <a class="mobile-link" href="<?= Helpers::e(Helpers::baseUrl('donate')) ?>">Donations</a>
-    <a class="mobile-link" href="<?= Helpers::e(Helpers::baseUrl('database?tab=items')) ?>">Items Database</a>
-    <a class="mobile-link" href="<?= Helpers::e(Helpers::baseUrl('database?tab=mobs')) ?>">Monsters Database</a>
-    <a class="mobile-link" href="<?= Helpers::e(Helpers::baseUrl('whosell')) ?>">WhoSell Market</a>
-    <a class="mobile-link" href="<?= Helpers::e(Helpers::baseUrl('rankings?tab=level')) ?>">Rankings</a>
-    <?php if ($currentUser): ?>
-      <a class="mobile-link" href="<?= Helpers::e(Helpers::baseUrl('account')) ?>">Account (<?= Helpers::e($currentUser['userid']) ?>)</a>
-      <a class="mobile-link" href="<?= Helpers::e(Helpers::baseUrl('logout')) ?>">Sign Out</a>
-    <?php else: ?>
-      <a class="mobile-link" href="<?= Helpers::e(Helpers::baseUrl('register')) ?>">Register</a>
-      <a class="mobile-link" href="<?= Helpers::e(Helpers::baseUrl('login')) ?>">Login</a>
-    <?php endif; ?>
+
+    <details class="mobile-group">
+      <summary class="mobile-summary"><span>Database</span><span class="caret">▾</span></summary>
+      <div class="mobile-sub">
+        <a href="<?= Helpers::e(Helpers::baseUrl('database?tab=items')) ?>"><svg class="msub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Items</span></a>
+        <a href="<?= Helpers::e(Helpers::baseUrl('database?tab=mobs')) ?>"><svg class="msub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M8 20v2h8v-2"/><path d="m12.5 17-.5-1-.5 1h1z"/><path d="M16 20a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20"/></svg><span>Monsters</span></a>
+        <a href="<?= Helpers::e(Helpers::baseUrl('database?tab=maps')) ?>"><svg class="msub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg><span>Maps</span></a>
+        <a href="<?= Helpers::e(Helpers::baseUrl('database?tab=mvp-cards')) ?>"><svg class="msub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="18" x="5" y="3" rx="2"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h4"/></svg><span>MVP Cards</span></a>
+        <a href="<?= Helpers::e(Helpers::baseUrl('whosell')) ?>"><svg class="msub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Merchants</span></a>
+        <a href="<?= Helpers::e(Helpers::baseUrl('database?tab=calculator')) ?>"><svg class="msub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="8.01" y1="12" y2="12"/><line x1="12" x2="12.01" y1="12" y2="12"/><line x1="16" x2="16.01" y1="12" y2="12"/><line x1="8" x2="8.01" y1="16" y2="16"/><line x1="12" x2="16" y1="16" y2="16"/></svg><span>Build Calc</span></a>
+        <a href="<?= Helpers::e(Helpers::baseUrl('database?tab=name-checker')) ?>"><svg class="msub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 16 6-12 6 12"/><path d="M8 12h8"/><path d="m16 20 2 2 4-4"/></svg><span>Name Checker</span></a>
+      </div>
+    </details>
+
+    <details class="mobile-group">
+      <summary class="mobile-summary"><span>Rankings</span><span class="caret">▾</span></summary>
+      <div class="mobile-sub">
+        <a href="<?= Helpers::e(Helpers::baseUrl('rankings?tab=mvp')) ?>"><svg class="msub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg><span>MVP Ranking</span></a>
+        <a href="<?= Helpers::e(Helpers::baseUrl('rankings?tab=guild')) ?>"><svg class="msub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 20v-9H2v9"/><path d="M4 11V6l4-2 4 2 4-2 4 2v5"/></svg><span>Guild Rankings</span></a>
+        <a href="<?= Helpers::e(Helpers::baseUrl('rankings?tab=pvp')) ?>"><svg class="msub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/></svg><span>PvP Rankings</span></a>
+        <a href="<?= Helpers::e(Helpers::baseUrl('rankings?tab=level')) ?>"><svg class="msub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>Level Rankings</span></a>
+        <a href="<?= Helpers::e(Helpers::baseUrl('rankings?tab=zeny')) ?>"><svg class="msub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/></svg><span>Currency</span></a>
+      </div>
+    </details>
+
+    <div class="mobile-auth">
+      <?php if ($currentUser): ?>
+        <a href="<?= Helpers::e(Helpers::baseUrl('account')) ?>" class="btn-honey btn-honey-sm"><?= Helpers::e($currentUser['userid']) ?></a>
+        <?php if (\App\GmAdmin::isGm($currentUser)): ?>
+          <a href="<?= Helpers::e(Helpers::baseUrl('gm')) ?>" class="btn btn-ghost btn-sm btn-ghost-nav">GM Panel</a>
+        <?php endif; ?>
+        <a href="<?= Helpers::e(Helpers::baseUrl('logout')) ?>" class="btn btn-ghost btn-sm btn-ghost-nav">Sign Out</a>
+      <?php else: ?>
+        <a href="<?= Helpers::e(Helpers::baseUrl('register')) ?>" class="btn-honey btn-honey-sm">Register</a>
+        <a href="<?= Helpers::e(Helpers::baseUrl('login')) ?>" class="btn btn-ghost btn-sm btn-ghost-nav">Login →</a>
+      <?php endif; ?>
+    </div>
+
+    <div class="mobile-footer">
+      <div class="mobile-langs">
+        <button type="button" class="mobile-lang active" data-lang="th">
+          <svg class="flag-ico" viewBox="0 0 60 36" aria-hidden="true"><rect width="60" height="36" fill="#A51931"/><rect y="6" width="60" height="24" fill="#F4F5F8"/><rect y="12" width="60" height="12" fill="#2D2A4A"/></svg>
+          <span>ไทย</span>
+        </button>
+        <button type="button" class="mobile-lang" data-lang="en">
+          <svg class="flag-ico" viewBox="0 0 60 36" aria-hidden="true"><rect width="60" height="36" fill="#012169"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6"/></svg>
+          <span>English</span>
+        </button>
+      </div>
+    </div>
   </div>
 </nav>
 <main>

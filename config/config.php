@@ -35,6 +35,8 @@ define('DB_PASS', '123456');
 
 // rAthena Server Config & Ports
 define('USE_MD5_PASSWORDS', false); // conf/login_athena.conf -> use_MD5_passwords: no
+define('HIDE_GM_RANKINGS', false);  // Set true in production to hide group_id >= 10 from rankings
+define('GM_MIN_GROUP_ID', 99);      // Minimum login.group_id required to access /gm Control Panel
 define('SERVER_HOST', '127.0.0.1');
 define('PORT_LOGIN', 6900);
 define('PORT_CHAR', 6121);
@@ -43,8 +45,9 @@ define('PORT_MAP', 5121);
 // Paths
 define('WEB_ROOT', dirname(__DIR__));
 define('STORAGE_PATH', WEB_ROOT . '/storage');
-define('RATHENA_ROOT', dirname(WEB_ROOT));
+define('RATHENA_ROOT', 'C:/Users/Killah/Desktop/AstraRO-Emulator');
 define('RATHENA_DB_PATH', RATHENA_ROOT . '/db/re');
+define('ITEMINFO_LUA_PATH', 'C:/Users/Killah/Desktop/AstraRO/SystemEN/LuaFiles514/itemInfo.lua');
 
 // Auto-detect Base URL (works under /astraro or root /)
 $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php'));

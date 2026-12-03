@@ -98,7 +98,7 @@ final class Helpers
         return $result;
     }
 
-    public static function jobName(int $classId): string
+    public static function jobList(): array
     {
         static $jobs = [
             0 => 'Novice', 1 => 'Swordman', 2 => 'Mage', 3 => 'Archer', 4 => 'Acolyte',
@@ -134,6 +134,12 @@ final class Helpers
             4304 => 'Shinkiro', 4305 => 'Shiranui', 4306 => 'Night Watch',
             4307 => 'Hyper Novice', 4308 => 'Spirit Handler',
         ];
+        return $jobs;
+    }
+
+    public static function jobName(int $classId): string
+    {
+        $jobs = self::jobList();
         return $jobs[$classId] ?? "Job #{$classId}";
     }
 
@@ -159,5 +165,40 @@ final class Helpers
             32 => 'Arunafeltz - Gefn', 33 => 'Arunafeltz - Banadis',
         ];
         return $castles[$castleId] ?? "Castle #{$castleId}";
+    }
+
+    public static function itemSpriteUrl(int $itemId): string
+    {
+        return self::baseUrl('api/sprite?type=item&id=' . $itemId);
+    }
+
+    public static function itemCollectionUrl(int $itemId): string
+    {
+        return self::baseUrl('api/sprite?type=collection&id=' . $itemId);
+    }
+
+    public static function skillSpriteUrl(int $skillId): string
+    {
+        return self::baseUrl('api/sprite?type=skill&id=' . $skillId);
+    }
+
+    public static function itemSpriteFallbackUrl(int $itemId): string
+    {
+        return self::baseUrl('assets/img/honey.png');
+    }
+
+    public static function mobSpriteUrl(int $mobId): string
+    {
+        return self::baseUrl('chargen/monster/' . $mobId . '?v=5');
+    }
+
+    public static function mapImageUrl(string $mapName): string
+    {
+        return self::baseUrl('api/sprite?type=map&name=' . rawurlencode($mapName));
+    }
+
+    public static function mobSpriteFallbackUrl(int $mobId): string
+    {
+        return self::baseUrl('assets/img/poring-feature.webp');
     }
 }

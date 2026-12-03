@@ -8,5 +8,6 @@ require_once __DIR__ . '/Auth.php';
 require_once __DIR__ . '/ItemMobDb.php';
 require_once __DIR__ . '/ServerData.php';
 require_once __DIR__ . '/ContentData.php';
+require_once __DIR__ . '/GmAdmin.php';
 
 \App\Auth::startSession();

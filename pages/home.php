@@ -8,28 +8,157 @@ $summary = ServerData::summary();
 $champions = ServerData::champions();
 $imgBase = Helpers::baseUrl('assets/img');
 
-// 20 Battle Pass grid slots (matching honeyro_net 1:1)
+// 20 Battle Pass grid slots (matching honeyro_net 1:1 with RO Item Tooltip data)
+$bpItemsMeta = [
+    14533 => [
+        'id' => 14533,
+        'name' => 'Field Manual 100%',
+        'desc' => 'This well written, detailed manual explains Extremely Efficient battle methods.<br><span class="c-blue">EXP rate increases to 100% for 30 minutes.</span><br><span class="c-red">Can be traded, stored, and vended.</span><br><br>Weight: <span class="c-green">1</span>',
+        'class' => 'Usable',
+        'defense' => '0',
+        'weight' => '10',
+        'reqLevel' => '0',
+    ],
+    12103 => [
+        'id' => 12103,
+        'name' => 'Bloody Branch',
+        'desc' => 'A twig stained with dark blood. Summons a random MVP Boss Monster when used.<br><span class="c-red">Use in a safe area or with a party!</span>',
+        'class' => 'Usable',
+        'defense' => '0',
+        'weight' => '200',
+        'reqLevel' => '0',
+    ],
+    12210 => [
+        'id' => 12210,
+        'name' => 'Bubble Gum',
+        'desc' => 'Sweet, chewy bubble gum.<br><span class="c-blue">Item drop rate increases by 100% for 30 minutes.</span><br><span class="c-red">Can be traded, stored, and vended.</span>',
+        'class' => 'Usable',
+        'defense' => '0',
+        'weight' => '10',
+        'reqLevel' => '0',
+    ],
+    40054 => [
+        'id' => 40054,
+        'name' => 'Gym Pass',
+        'desc' => 'A pass that lets Ripped Cabuser train your muscles.<br><span class="c-blue">Permanently increases Weight Limit by +200 (up to 10 times).</span>',
+        'class' => 'Usable',
+        'defense' => '0',
+        'weight' => '0',
+        'reqLevel' => '0',
+    ],
+    40062 => [
+        'id' => 40062,
+        'name' => 'Honey Crystal',
+        'desc' => 'A crystallized drop of pure HoneyRO nectar.<br><span class="c-blue">Exchangeable for seasonal rewards and Battle Pass items.</span>',
+        'class' => 'Etc',
+        'defense' => '0',
+        'weight' => '1',
+        'reqLevel' => '0',
+    ],
+    40095 => [
+        'id' => 40095,
+        'name' => 'Battlegrounds Badge Box',
+        'desc' => 'A sealed supply crate awarded to active Battle Pass adventurers.<br><span class="c-blue">Contains Battlegrounds Valor &amp; Bravery Badges.</span>',
+        'class' => 'Usable',
+        'defense' => '0',
+        'weight' => '10',
+        'reqLevel' => '0',
+    ],
+    46619 => [
+        'id' => 46619,
+        'name' => 'Silvervine Fruit',
+        'desc' => 'A rare fruit prized by Malangdo cats.<br><span class="c-blue">Used for special NPC services, enchants, and costume exchanges.</span>',
+        'class' => 'Etc',
+        'defense' => '0',
+        'weight' => '0',
+        'reqLevel' => '0',
+    ],
+    49722 => [
+        'id' => 49722,
+        'name' => 'Honey Feather',
+        'desc' => 'A shimmering feather infused with golden pollen.<br><span class="c-blue">Restores 100% HP and SP or unlocks special Battle Pass perks.</span>',
+        'class' => 'Usable',
+        'defense' => '0',
+        'weight' => '1',
+        'reqLevel' => '0',
+    ],
+    12412 => [
+        'id' => 12412,
+        'name' => 'HE Bubble Gum',
+        'desc' => 'High-efficiency bubble gum.<br><span class="c-blue">Item drop rate increases by 200% for 15 minutes.</span><br><span class="c-red">Effect does not stack with normal Bubble Gum.</span>',
+        'class' => 'Usable',
+        'defense' => '0',
+        'weight' => '10',
+        'reqLevel' => '0',
+    ],
+    40072 => [
+        'id' => 40072,
+        'name' => 'Old Card Album',
+        'desc' => 'An ancient album containing a sealed monster card.<br><span class="c-blue">Grants 1 random Card when opened.</span>',
+        'class' => 'Usable',
+        'defense' => '0',
+        'weight' => '5',
+        'reqLevel' => '0',
+    ],
+    40604 => [
+        'id' => 40604,
+        'name' => 'Costume Honey Bee',
+        'desc' => 'An adorable seasonal costume from the HoneyRO Battle Pass.<br><span class="c-blue">Equip in Costume Upper/Middle slot.</span>',
+        'class' => 'Costume',
+        'defense' => '0',
+        'weight' => '0',
+        'reqLevel' => '0',
+    ],
+    6240 => [
+        'id' => 6240,
+        'name' => 'HD Oridecon',
+        'desc' => 'High-density Oridecon refined for safe weapon upgrading.<br><span class="c-blue">Prevents weapon destruction on failed refine (+7 to +9).</span>',
+        'class' => 'Etc',
+        'defense' => '0',
+        'weight' => '10',
+        'reqLevel' => '0',
+    ],
+    6241 => [
+        'id' => 6241,
+        'name' => 'HD Elunium',
+        'desc' => 'High-density Elunium refined for safe armor upgrading.<br><span class="c-blue">Prevents armor destruction on failed refine (+7 to +9).</span>',
+        'class' => 'Etc',
+        'defense' => '0',
+        'weight' => '10',
+        'reqLevel' => '0',
+    ],
+    51040 => [
+        'id' => 51040,
+        'name' => 'Season 01 Grand Chest',
+        'desc' => 'The ultimate reward of Season 01 Battle Pass.<br><span class="c-blue">Contains exclusive seasonal Costume &amp; rare consumables.</span>',
+        'class' => 'Usable',
+        'defense' => '0',
+        'weight' => '10',
+        'reqLevel' => '0',
+    ],
+];
+
 $bpSlots = [
-    ['img' => 'asset_90.png',  'alt' => 'Day 1 Reward',  'qty' => ''],
-    ['img' => 'asset_91.png',  'alt' => 'Day 2 Reward',  'qty' => ''],
-    ['img' => 'asset_92.png',  'alt' => 'Day 3 Reward',  'qty' => ''],
-    ['img' => 'asset_93.png',  'alt' => 'Day 4 Reward',  'qty' => ''],
-    ['img' => 'asset_94.png',  'alt' => 'Day 5 Reward',  'qty' => ''],
-    ['img' => 'asset_95.png',  'alt' => 'Day 6 Reward',  'qty' => ''],
-    ['img' => 'asset_91.png',  'alt' => 'Day 7 Reward',  'qty' => 'x2'],
-    ['img' => 'asset_92.png',  'alt' => 'Day 8 Reward',  'qty' => ''],
-    ['img' => 'asset_93.png',  'alt' => 'Day 9 Reward',  'qty' => ''],
-    ['img' => 'asset_96.png',  'alt' => 'Day 10 Reward', 'qty' => 'x5'],
-    ['img' => 'asset_97.png',  'alt' => 'Day 11 Reward', 'qty' => 'x2'],
-    ['img' => 'asset_91.png',  'alt' => 'Day 12 Reward', 'qty' => 'x3'],
-    ['img' => 'asset_98.png',  'alt' => 'Day 13 Reward', 'qty' => ''],
-    ['img' => 'asset_93.png',  'alt' => 'Day 14 Reward', 'qty' => 'x2'],
-    ['img' => 'asset_96.png',  'alt' => 'Day 15 Reward', 'qty' => 'x5'],
-    ['img' => 'asset_99.png',  'alt' => 'Day 16 Reward', 'qty' => ''],
-    ['img' => 'asset_100.png', 'alt' => 'Day 17 Reward', 'qty' => ''],
-    ['img' => 'asset_101.png', 'alt' => 'Day 18 Reward', 'qty' => ''],
-    ['img' => 'asset_102.png', 'alt' => 'Day 19 Reward', 'qty' => ''],
-    ['img' => 'asset_103.png', 'alt' => 'Day 20 Reward', 'qty' => ''],
+    ['img' => 'asset_90.png',  'itemId' => 14533, 'qty' => ''],
+    ['img' => 'asset_91.png',  'itemId' => 12103, 'qty' => ''],
+    ['img' => 'asset_92.png',  'itemId' => 12210, 'qty' => ''],
+    ['img' => 'asset_93.png',  'itemId' => 40054, 'qty' => ''],
+    ['img' => 'asset_94.png',  'itemId' => 40062, 'qty' => ''],
+    ['img' => 'asset_95.png',  'itemId' => 40095, 'qty' => ''],
+    ['img' => 'asset_91.png',  'itemId' => 12103, 'qty' => 'x2'],
+    ['img' => 'asset_92.png',  'itemId' => 12210, 'qty' => ''],
+    ['img' => 'asset_93.png',  'itemId' => 40054, 'qty' => ''],
+    ['img' => 'asset_96.png',  'itemId' => 46619, 'qty' => 'x5'],
+    ['img' => 'asset_97.png',  'itemId' => 49722, 'qty' => 'x2'],
+    ['img' => 'asset_91.png',  'itemId' => 12103, 'qty' => 'x3'],
+    ['img' => 'asset_98.png',  'itemId' => 12412, 'qty' => ''],
+    ['img' => 'asset_93.png',  'itemId' => 40054, 'qty' => 'x2'],
+    ['img' => 'asset_96.png',  'itemId' => 46619, 'qty' => 'x5'],
+    ['img' => 'asset_99.png',  'itemId' => 40072, 'qty' => ''],
+    ['img' => 'asset_100.png', 'itemId' => 40604, 'qty' => ''],
+    ['img' => 'asset_101.png', 'itemId' => 6240,  'qty' => ''],
+    ['img' => 'asset_102.png', 'itemId' => 6241,  'qty' => ''],
+    ['img' => 'asset_103.png', 'itemId' => 51040, 'qty' => ''],
 ];
 
 // Interactive Server Features Switcher (01..04)
@@ -45,7 +174,7 @@ $featureSystems = [
         ],
         'href'  => Helpers::baseUrl('wiki#server-info'),
         'img'   => $imgBase . '/card-recycler-trim.webp',
-        'color' => '#e3a012',
+        'color' => '#0ea5e9',
     ],
     [
         'num'   => '02',
@@ -107,7 +236,7 @@ require __DIR__ . '/../partials/header.php';
 
     <div class="hero-inner">
       <div class="eyebrow hero-eyebrow">Welcome to <?= Helpers::e(SITE_NAME) ?></div>
-      <img src="<?= Helpers::e($imgBase . '/logo.webp') ?>" alt="<?= Helpers::e(SITE_NAME) ?> Logo" class="hero-logo">
+      <img src="<?= Helpers::e($imgBase . '/logo.png') ?>?v=<?= @filemtime(WEB_ROOT . '/assets/img/logo.png') ?: 4 ?>" alt="<?= Helpers::e(SITE_NAME) ?> Logo" class="hero-logo">
 
       <div class="hero-stats">
         <div class="stat">
@@ -146,8 +275,13 @@ require __DIR__ . '/../partials/header.php';
       </div>
     </div>
 
-    <div class="sb season-banner reveal">
-      <img class="sb-bg" src="<?= Helpers::e($imgBase . '/honey_share.jpg') ?>" alt="Digimon Season" style="object-position:50% 100%;transform-origin:50% 100%;transform:scale(1.35);" draggable="false">
+    <?php
+      $seasonEnd = new DateTimeImmutable('2026-12-14 00:00:00');
+      $today = new DateTimeImmutable('today');
+      $daysLeft = (int)$today->diff($seasonEnd)->format('%r%a');
+    ?>
+    <div class="sb season-banner reveal" style="--acc:#0ea5e9;">
+      <img class="sb-bg" src="<?= Helpers::e($imgBase . '/season-banner.jpg') ?>" alt="Pokemon Season" style="object-position:0% 35.5%;transform-origin:0% 35.5%;transform:scale(1);" draggable="false">
       <div class="sb-veil"></div>
 
       <?php
@@ -163,15 +297,26 @@ require __DIR__ . '/../partials/header.php';
       <?php endforeach; ?>
 
       <div class="sb-body">
+        <?php if ($daysLeft >= 0): ?>
+          <div class="sb-badge" aria-hidden="true">
+            <?php if ($daysLeft > 0): ?>
+              <span class="sb-badge-k">Ends in</span>
+              <span class="sb-num"><?= $daysLeft ?></span>
+              <span class="sb-unit"><?= $daysLeft === 1 ? 'Day' : 'Days' ?></span>
+            <?php else: ?>
+              <span class="sb-last">Last Day</span>
+            <?php endif; ?>
+          </div>
+        <?php endif; ?>
         <div class="sb-text">
           <div class="sb-tags">
             <span class="sb-tag"><span class="pulse"></span>Active Season</span>
-            <span class="sb-sub">Digital Monsters</span>
+            <span class="sb-sub">Catch them all!</span>
           </div>
-          <h2 class="sb-title">Digimon Season</h2>
-          <p class="sb-desc">The Digital World has opened its gates in Prontera. Tai and Matt have arrived to guide this new season of adventures.</p>
-          <p class="sb-meta">✦ Active until July 31, 2026</p>
-          <a href="<?= Helpers::e(Helpers::baseUrl('wiki')) ?>" class="sb-btn">Learn more on the Wiki →</a>
+          <h2 class="sb-title">Pokemon Season</h2>
+          <p class="sb-desc">Complete Professor Oak's Pokédex, catch wild Pokémon in Viridian City and prove yourself as the ultimate trainer.</p>
+          <p class="sb-meta">✦ Active until December 14, 2026</p>
+          <a href="<?= Helpers::e(Helpers::baseUrl('wiki?doc=pokemon-season')) ?>" class="sb-btn">Learn more on the Wiki →</a>
         </div>
       </div>
     </div>
@@ -264,7 +409,7 @@ require __DIR__ . '/../partials/header.php';
         </div>
         <div class="bp-head-right">
           <span class="bp-status"><span class="bp-status-dot"></span>Season in progress</span>
-          <a href="<?= Helpers::e(Helpers::baseUrl('wiki')) ?>" class="bp-view-btn">View full Battle Pass</a>
+          <a href="<?= Helpers::e(Helpers::baseUrl('wiki?doc=battle-pass')) ?>" class="bp-view-btn">View full Battle Pass</a>
         </div>
       </div>
 
@@ -279,8 +424,12 @@ require __DIR__ . '/../partials/header.php';
               <img src="<?= Helpers::e($imgBase . '/bp.webp') ?>" alt="Battle Pass <?= Helpers::e(SITE_NAME) ?>">
               <div class="bp-grid">
                 <?php foreach ($bpSlots as $slot): ?>
-                  <div class="bp-slot" title="<?= Helpers::e($slot['alt']) ?>">
-                    <img src="<?= Helpers::e($imgBase . '/' . $slot['img']) ?>" alt="<?= Helpers::e($slot['alt']) ?>">
+                  <?php
+                    $meta = $bpItemsMeta[$slot['itemId']] ?? ['id' => $slot['itemId'], 'name' => 'Reward', 'desc' => '', 'class' => 'Usable', 'defense' => '0', 'weight' => '0', 'reqLevel' => '0'];
+                    $meta['img'] = $imgBase . '/' . $slot['img'];
+                  ?>
+                  <div class="bp-slot" tabindex="0" data-bp-item="<?= Helpers::e(json_encode($meta, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>">
+                    <img src="<?= Helpers::e($meta['img']) ?>" alt="<?= Helpers::e($meta['name']) ?>">
                     <?php if ($slot['qty'] !== ''): ?>
                       <small class="bp-qty"><?= Helpers::e($slot['qty']) ?></small>
                     <?php endif; ?>
@@ -351,59 +500,51 @@ require __DIR__ . '/../partials/header.php';
       </div>
 
       <div class="podium-grid">
-        <div class="champ-wrap reveal" style="--cat:#d2481f;">
-          <article class="champ-card">
-            <div class="champ-stage">
-              <span class="champ-aura"></span>
-              <span class="champ-shadow"></span>
-              <span class="champ-disc"></span>
-              <img src="<?= Helpers::e($imgBase . '/honey.png') ?>" alt="<?= Helpers::e($champions['pvp']) ?>" class="champ-img">
-            </div>
-            <div class="champ-pedestal">
-              <span aria-hidden="true" class="corner-tl" style="width:16px;height:16px;"></span>
-              <span aria-hidden="true" class="corner-br" style="width:16px;height:16px;"></span>
-              <div class="champ-cat">Champion of PvP</div>
-              <div class="champ-name"><?= Helpers::e($champions['pvp']) ?></div>
-              <div class="champ-sub">Most arena kills this season</div>
-            </div>
-          </article>
-        </div>
-
-        <div class="champ-wrap center-champ reveal" style="--cat:#2f6fd6;">
-          <article class="champ-card">
-            <div class="champ-stage">
-              <span class="champ-aura"></span>
-              <span class="champ-shadow"></span>
-              <span class="champ-disc"></span>
-              <img src="<?= Helpers::e($imgBase . '/honey.png') ?>" alt="<?= Helpers::e($champions['woe']) ?>" class="champ-img">
-            </div>
-            <div class="champ-pedestal">
-              <span aria-hidden="true" class="corner-tl" style="width:16px;height:16px;"></span>
-              <span aria-hidden="true" class="corner-br" style="width:16px;height:16px;"></span>
-              <div class="champ-cat">Champion of WoE</div>
-              <div class="champ-name"><?= Helpers::e($champions['woe']) ?></div>
-              <div class="champ-sub">Most castles held in War of Emperium</div>
-            </div>
-          </article>
-        </div>
-
-        <div class="champ-wrap reveal" style="--cat:#dba00f;">
-          <article class="champ-card">
-            <div class="champ-stage">
-              <span class="champ-aura"></span>
-              <span class="champ-shadow"></span>
-              <span class="champ-disc"></span>
-              <img src="<?= Helpers::e($imgBase . '/honey.png') ?>" alt="<?= Helpers::e($champions['mvp']) ?>" class="champ-img">
-            </div>
-            <div class="champ-pedestal">
-              <span aria-hidden="true" class="corner-tl" style="width:16px;height:16px;"></span>
-              <span aria-hidden="true" class="corner-br" style="width:16px;height:16px;"></span>
-              <div class="champ-cat">Champion of MVP</div>
-              <div class="champ-name"><?= Helpers::e($champions['mvp']) ?></div>
-              <div class="champ-sub">Most MVP bosses defeated</div>
-            </div>
-          </article>
-        </div>
+        <?php
+          $podiums = [
+              ['key' => 'pvp', 'cat' => 'Champion of PvP', 'sub' => 'Most arena kills this season', 'color' => '#ef4444', 'center' => false],
+              ['key' => 'woe', 'cat' => 'Champion of WoE', 'sub' => 'Most castles held in War of Emperium', 'color' => '#3b82f6', 'center' => true],
+              ['key' => 'mvp', 'cat' => 'Champion of MVP', 'sub' => 'Most MVP bosses defeated', 'color' => '#f59e0b', 'center' => false],
+          ];
+          foreach ($podiums as $pod):
+            $rawName = $champions[$pod['key']] ?? '—';
+            $hasPlayer = ($rawName !== '—' && $rawName !== '');
+            $displayName = $hasPlayer ? $rawName : 'GameMaster';
+            $charSpriteName = ($pod['key'] === 'woe' && !empty($champions['woe_sprite'])) ? $champions['woe_sprite'] : $rawName;
+            $spriteSrc = $hasPlayer
+                ? Helpers::baseUrl('chargen/character/' . rawurlencode($charSpriteName))
+                : $imgBase . '/gm_sprite.png';
+            $podHref = '';
+            if ($hasPlayer) {
+                $podHref = match ($pod['key']) {
+                    'pvp' => Helpers::baseUrl('profile/pvp/' . rawurlencode($rawName)),
+                    'woe' => Helpers::baseUrl('rankings?tab=castles'),
+                    'mvp' => Helpers::baseUrl('rankings?tab=mvp'),
+                    default => '',
+                };
+            }
+        ?>
+          <div class="champ-wrap <?= $pod['center'] ? 'center-champ' : '' ?> reveal" style="--cat:<?= $pod['color'] ?>;">
+            <article class="champ-card">
+              <?php if ($podHref !== ''): ?>
+                <a class="champ-link" href="<?= Helpers::e($podHref) ?>" aria-label="<?= Helpers::e($pod['cat'] . ': ' . $displayName) ?>"></a>
+              <?php endif; ?>
+              <div class="champ-stage">
+                <span class="champ-aura"></span>
+                <span class="champ-shadow"></span>
+                <span class="champ-disc"></span>
+                <img src="<?= Helpers::e($spriteSrc) ?>" alt="<?= Helpers::e($displayName) ?>" class="champ-img champ-gm-sprite" onerror="this.src='<?= Helpers::e($imgBase . '/gm_sprite.png') ?>'">
+              </div>
+              <div class="champ-pedestal">
+                <span aria-hidden="true" class="corner-tl" style="width:16px;height:16px;"></span>
+                <span aria-hidden="true" class="corner-br" style="width:16px;height:16px;"></span>
+                <div class="champ-cat"><?= Helpers::e($pod['cat']) ?></div>
+                <div class="champ-name"><?= Helpers::e($displayName) ?></div>
+                <div class="champ-sub"><?= Helpers::e($pod['sub']) ?></div>
+              </div>
+            </article>
+          </div>
+        <?php endforeach; ?>
       </div>
     </div>
   </section>
@@ -482,6 +623,18 @@ require __DIR__ . '/../partials/header.php';
       <a href="<?= Helpers::e(Helpers::baseUrl('register')) ?>" class="btn btn-ghost btn-lg on-dark">Register Now</a>
     </div>
   </section>
+
+  <!-- Floating Battle Pass Item Tooltip -->
+  <div id="bpTooltip" class="bp-tooltip" role="tooltip" aria-hidden="true">
+    <div class="bp-tip-icon"><img id="bpTipImg" src="" alt=""></div>
+    <div class="bp-tip-body">
+      <div id="bpTipName" class="bp-tip-name"></div>
+      <div id="bpTipDesc" class="bp-tip-desc"></div>
+      <div id="bpTipDb" class="bp-tip-db"></div>
+      <div class="bp-tip-div"></div>
+      <div id="bpTipStats" class="bp-tip-stats"></div>
+    </div>
+  </div>
 </div>
 
 <?php require __DIR__ . '/../partials/footer.php'; ?>

@@ -33,6 +33,7 @@ use App\Helpers;
   </div>
 </footer>
 <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
-<script src="<?= Helpers::e(Helpers::baseUrl('assets/js/app.js')) ?>"></script>
+<script src="<?= Helpers::e(Helpers::baseUrl('assets/js/i18n.js')) ?>?v=<?= @filemtime(WEB_ROOT . '/assets/js/i18n.js') ?: 1 ?>"></script>
+<script src="<?= Helpers::e(Helpers::baseUrl('assets/js/app.js')) ?>?v=<?= @filemtime(WEB_ROOT . '/assets/js/app.js') ?: 1 ?>"></script>
 </body>
 </html>

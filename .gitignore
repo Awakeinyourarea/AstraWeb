@@ -1,0 +1,4 @@
+# RO Client sprites/textures (~8.9 GB) & generated runtime cache
+chargen/client/
+chargen/cache/
+chargen/*.grf
